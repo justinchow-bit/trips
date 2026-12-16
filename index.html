@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Trips">
+<meta name="theme-color" content="#ffffff">
+<title>Trips</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Trips list screen -->
+<section id="screen-trips" class="screen">
+  <header class="bar">
+    <h1>Trips</h1>
+    <button class="icon-btn" id="btn-settings" aria-label="Settings">⚙︎</button>
+  </header>
+  <div id="trip-list" class="list"></div>
+  <button class="fab" id="btn-new-trip">＋ New trip</button>
+</section>
+
+<!-- Trip screen: map on top, itinerary sheet below -->
+<section id="screen-trip" class="screen hidden">
+  <div id="map"></div>
+  <div class="map-top">
+    <button class="pill" id="btn-back">‹ Trips</button>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search places (中文 or English)" autocomplete="off">
+      <div id="search-results" class="hidden"></div>
+    </div>
+  </div>
+  <div class="map-tools">
+    <button class="round" id="btn-layer" title="Map style">🗺</button>
+    <button class="round" id="btn-locate" title="My location">◎</button>
+    <button class="round" id="btn-fit" title="Fit all">⤢</button>
+  </div>
+  <div id="sheet" class="sheet">
+    <div class="grab" id="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="trip-title"></h2>
+        <div id="trip-dates" class="muted"></div>
+      </div>
+      <button class="icon-btn" id="btn-edit-trip" aria-label="Edit trip">✎</button>
+    </div>
+    <div id="day-tabs" class="tabs"></div>
+    <div id="itinerary" class="itinerary"></div>
+  </div>
+</section>
+
+<!-- Generic modal -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="coords.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
